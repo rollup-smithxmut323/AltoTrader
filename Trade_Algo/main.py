@@ -37,7 +37,7 @@ class intersect_thread(threading.Thread):
         self.state = threading.Condition()
         self.__asset = asset
         self.timeInteval = timeInterval
-        
+
     def run(self):
         self.resume() # unpause self
         while True:
