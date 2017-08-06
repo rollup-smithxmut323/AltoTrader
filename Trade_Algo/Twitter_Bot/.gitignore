@@ -1,0 +1,15 @@
+# ignored files
+
+*.txt
+
+*.csv
+
+__pycache__
+
+*.key
+
+*key*
+
+credentials*
+
+twitter_keys*

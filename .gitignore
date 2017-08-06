@@ -8,3 +8,6 @@ __pycache__
 
 *.key
 
+*keys*
+
+twitter_keys.py
