@@ -50,93 +50,93 @@ class run_strategy(threading.Thread):
     def intersectSMA(self):
         # call the evaluation
         try:
-            __last_short, __last_long = self.eval_rollings()
+            last_short, last_long = self.eval_rollings()
         except FileNotFoundError:
             print('Check the name of the data directory: XY_data')
             sys.exit(0)
 
-        if __last_short > __last_long:
+        if last_short > last_long:
             ## das ist quasi das Kriterium, um zu checken ob wir Währung haben oder nicht,
             ## entsprechend sollten wir kaufen, oder halt nicht
             # Broker.broker_status ist das Kriterium, ob der Broker gerade arbeitet, busy ist, dann wird nix gemacht vorerst!
             if self.Broker.asset_status is False and self.Broker.broker_status is False:
                 self.Broker.buy_order()
                 print('go long')
-                print('long mean: ', __last_long)
-                print('short mean: ', __last_short)
+                print('long mean: ', last_long)
+                print('short mean: ', last_short)
                 print(' ')
             else:
                 self.Broker.idle()
                 print('keep calm and HODL')
-                print('long mean: ', __last_long)
-                print('short mean: ', __last_short)
+                print('long mean: ', last_long)
+                print('short mean: ', last_short)
                 print(' ')
 
-        elif __last_long > __last_short:
+        elif last_long > last_short:
             if self.Broker.asset_status is True and self.Broker.broker_status is False:
                 self.Broker.sell_order()
                 print('go short')
-                print('long mean: ', __last_long)
-                print('short mean: ', __last_short)
+                print('long mean: ', last_long)
+                print('short mean: ', last_short)
                 print(' ')
             else:
                 self.Broker.idle()
                 print('short, idle')
-                print('long mean: ', __last_long)
-                print('short mean: ', __last_short)
+                print('long mean: ', last_long)
+                print('short mean: ', last_short)
                 print(' ')
         else:
             ## idle, soll nix machen
             self.Broker.idle()
             print('idle')
-            print('long mean: ', __last_long)
-            print('short mean: ', __last_short)
+            print('long mean: ', last_long)
+            print('short mean: ', last_short)
             print(' ')
 
     # MCAD intersect!
     def intersectMACD(self):
         # call the evaluation for MACD at run time
         try:
-            __MACD, __signal = self.eval_MACD()
+            MACD, signal = self.eval_MACD()
         except FileNotFoundError:
             print('Check the name of the data directory: XY_data')
             sys.exit(0)
 
-        if __MACD > __signal:
+        if MACD > signal:
             ## das ist quasi das Kriterium, um zu checken ob wir Währung haben oder nicht,
             ## entsprechend sollten wir kaufen, oder halt nicht
             if self.Broker.asset_status is False and self.Broker.broker_status is False:
                 self.Broker.buy_order()
                 print('go long')
-                print('signal: ', __signal)
-                print('MACD: ', __MACD)
+                print('signal: ', signal)
+                print('MACD: ', MACD)
                 print(' ')
             else:
                 self.Broker.idle()
                 print('keep calm and HODL')
-                print('signal: ', __signal)
-                print('MACD: ', __MACD)
+                print('signal: ', signal)
+                print('MACD: ', MACD)
                 print(' ')
 
-        elif __MACD < __signal:
+        elif MACD < signal:
             if self.Broker.asset_status is True and self.Broker.broker_status is False:
                 self.Broker.sell_order()
                 print('go short')
-                print('signal: ', __signal)
-                print('MACD: ', __MACD)
+                print('signal: ', signal)
+                print('MACD: ', MACD)
                 print(' ')
             else:
                 self.Broker.idle()
                 print('short, idle')
-                print('signal: ', __signal)
-                print('MACD: ', __MACD)
+                print('signal: ', signal)
+                print('MACD: ', MACD)
                 print(' ')
         else:
             ## idle, soll nix machen
             self.Broker.idle()
             print('idle')
-            print('signal: ', __signal)
-            print('MACD: ', __MACD)
+            print('signal: ', signal)
+            print('MACD: ', MACD)
             print(' ')
 
 
